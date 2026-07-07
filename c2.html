@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    table { border-collapse: collapse; margin: 16px 0; }
+    td {
+      width: 28px; height: 28px;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <table id="colorTable"></table>
+
+  <script>
+    // 50 more distinct colors (hex)
+    const colors = [
+      "#1F77B4","#FF7F0E","#2CA02C","#D62728","#9467BD","#8C564B","#E377C2","#7F7F7F","#BCBD22","#17BECF",
+      "#2E86AB","#F18F01","#2ECC71","#E74C3C","#9B59B6","#D35400","#EC407A","#34495E","#A3CB38","#1ABC9C",
+      "#4B0082","#FF00FF","#00CED1","#FFD700","#7CFC00","#FF4500","#00BFFF","#FF1493","#8B4513","#00FA9A",
+      "#B22222","#4682B4","#7B68EE","#DA70D6","#FF6347","#20B2AA","#FF8C00","#8A2BE2","#5F9EA0","#C71585",
+      "#2F4F4F","#556B2F","#B0C4DE","#FF69B4","#CD5C5C","#6495ED","#FFA500","#40E0D0","#DC143C","#00FF7F"
+    ];
+
+    const cols = 10;
+    const rows = Math.ceil(colors.length / cols);
+
+    const table = document.getElementById("colorTable");
+    for (let r = 0; r < rows; r++) {
+      const tr = document.createElement("tr");
+      for (let c = 0; c < cols; c++) {
+        const i = r * cols + c;
+        const td = document.createElement("td");
+        const color = colors[i] || "#ffffff";
+        td.style.background = color;
+        td.title = color;
+        tr.appendChild(td);
+      }
+      table.appendChild(tr);
+    }
+  </script>
+</body>
+</html>
